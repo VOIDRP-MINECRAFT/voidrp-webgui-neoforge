@@ -1,6 +1,5 @@
 package land.webgui;
 
-import land.webgui.render.FrameProbe;
 import org.lwjgl.opengl.GL11;
 
 import java.nio.ByteBuffer;
@@ -66,7 +65,6 @@ public final class PaintGuard {
      * defaults back (render thread, right after the upload).
      */
     public static void resetUnpackState() {
-        FrameProbe.onPictureUploaded();
         uploads++;
         GL11.glPixelStorei(GL11.GL_UNPACK_ROW_LENGTH, 0);
         GL11.glPixelStorei(GL11.GL_UNPACK_SKIP_PIXELS, 0);
